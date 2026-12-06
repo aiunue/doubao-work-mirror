@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="title">{{title}}</view>
+  <view
+    wx:for="{{items}}"
+    wx:key="*this"
+    class="item"
+    data-index="{{index}}"
+    bindtap="onTapItem"
+  >{{item}}</view>
+</view>
