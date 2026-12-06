@@ -1,0 +1,135 @@
+{
+  "note": "知识库来源清单：kb-refresh.py 读它做变更检测。captured=上次核对日期，last_edit=页面自带版本戳，hash=规范化正文指纹",
+  "sources": [
+    {
+      "id": "wx-miniprogram-ci",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/devtools/ci.html",
+      "raw": "raw/2026-12-06-miniprogram-ci.md",
+      "wiki": "wiki/references/miniprogram-ci.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-08-21",
+      "hash": "2077a84a710e"
+    },
+    {
+      "id": "wx-wxcloud-cli",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/wxcloudservice/wxcloudrun/src/guide/cli/",
+      "raw": "raw/2026-12-06-wxcloud-cli.md",
+      "wiki": "wiki/references/wxcloud-cli.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-08-24",
+      "hash": "d81f7700156e"
+    },
+    {
+      "id": "workbuddy-miniprogram",
+      "url": "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/App-Publishing/Mini-Program",
+      "raw": "raw/2026-12-06-workbuddy-miniprogram.md",
+      "wiki": "wiki/topics/workbuddy-miniprogram.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": null,
+      "hash": "110b10e2f255"
+    },
+    {
+      "id": "firecrawl-local-readme",
+      "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/main/apps/local/README.md",
+      "raw": "raw/2026-12-06-firecrawl-local-crawl.md",
+      "wiki": "wiki/references/firecrawl-local.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": null,
+      "hash": "4a47f6868df3"
+    },
+    {
+      "id": "wx-framework-runtime",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/runtime/operating-mechanism.html",
+      "raw": "raw/2026-12-06-miniprogram-framework-runtime.md",
+      "wiki": "wiki/concepts/miniprogram-runtime.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-08-10",
+      "hash": "fafc1f51f57b"
+    },
+    {
+      "id": "wx-framework-rendering",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/view/rendering.html",
+      "raw": "raw/2026-12-06-miniprogram-framework-runtime.md",
+      "wiki": "wiki/concepts/miniprogram-runtime.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-08-11",
+      "hash": "fb24295962ce"
+    },
+    {
+      "id": "wx-perf-setdata",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/performance/tips/runtime_setData.html",
+      "raw": "raw/2026-12-06-miniprogram-framework-runtime.md",
+      "wiki": "wiki/concepts/miniprogram-runtime.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-08-21",
+      "hash": "afc8ef154487"
+    },
+    {
+      "id": "wx-perf-start",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/performance/tips/start.html",
+      "raw": "raw/2026-12-06-miniprogram-framework-runtime.md",
+      "wiki": "wiki/concepts/miniprogram-runtime.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-06-16",
+      "hash": "95e2856dc902"
+    },
+    {
+      "id": "wxpay-jsapi-order",
+      "url": "https://pay.weixin.qq.com/doc/v3/merchant/4012791897.md",
+      "raw": "raw/2026-12-06-miniprogram-pay-subscribe-review.md",
+      "wiki": "wiki/references/miniprogram-framework-nav.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": null,
+      "hash": "b0bac52034c0"
+    },
+    {
+      "id": "wxpay-jsapi-invoke",
+      "url": "https://pay.weixin.qq.com/doc/v3/merchant/4012791857.md",
+      "raw": "raw/2026-12-06-miniprogram-pay-subscribe-review.md",
+      "wiki": "wiki/references/miniprogram-framework-nav.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": null,
+      "hash": "30228cf9e965"
+    },
+    {
+      "id": "wxpay-callback",
+      "url": "https://pay.weixin.qq.com/doc/v3/merchant/4012791861.md",
+      "raw": "raw/2026-12-06-miniprogram-pay-subscribe-review.md",
+      "wiki": "wiki/references/miniprogram-framework-nav.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": null,
+      "hash": "eab1af095291"
+    },
+    {
+      "id": "wx-subscribe-msg",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/subscribe-message.html",
+      "raw": "raw/2026-12-06-miniprogram-pay-subscribe-review.md",
+      "wiki": "wiki/references/miniprogram-framework-nav.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-11-12",
+      "hash": "14733aab8647"
+    },
+    {
+      "id": "wx-review-reject",
+      "url": "https://developers.weixin.qq.com/miniprogram/product/reject.md",
+      "raw": "raw/2026-12-06-miniprogram-pay-subscribe-review.md",
+      "wiki": "wiki/references/miniprogram-framework-nav.md",
+      "ttl_days": 60,
+      "captured": "2026-12-06",
+      "last_edit": null,
+      "hash": "e56f8744df14"
+    }
+  ]
+}

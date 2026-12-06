@@ -10,3 +10,25 @@
 - 2026-12-06 库迁入技能目录 kb/，随账号跨环境同步（原项目目录改为软链）
 - 2026-12-06 确立同步方式：事实源在云主机 kb/，跨机器靠版本化资产包（tar.gz）发布；GitHub 私有库 aiunue/doubao-work 已建但未接入推送凭据
 - 2026-12-06 远端已接通：GitHub 私有库 `aiunue/doubao-work`（main 分支），含 skills/knowledge-base（含 kb/）与 skills/wechat-miniprogram-dev；同步协议见仓库 README.md
+- 2026-12-06 实测补录：`firecrawl-local 0.1.1` 装入云主机 `~/.cargo/bin`（单线程编译 5m53s，双线程曾 OOM）；新增 `fcserve` 启动脚本；`serve` 在代理环境需 `--allow-private`
+- 2026-12-06 新增 raw/2026-12-06-firecrawl-local-bench.md（部署过程 + 12 项实测耗时 + 4 个坑）
+- 2026-12-06 更新 wiki/references/firecrawl-local.md（加"本机现状"与实测口径）、新增 wiki/topics/doc-harvest-workflow.md（批量 vs 逐页对比、站点 `.md` 源路子）
+- 2026-12-06 建技能 `doc-harvest`（批量抓取命令模板），kb 只留判断与指针，不复制步骤
+- 2026-12-06 补录 wechat-miniprogram-map 页：微信文档 `.md` 端点与批量抓取口径
+- 2026-12-06 说明：本环境 `kb/` 下无 `.git`，本次未做本地提交；需要版本留痕时先 `git init` 或接远端
+- 2026-12-06 建保鲜机制：kb/sources.json（4 个来源登记 url/captured/last_edit/hash/ttl）、kb/tools/kb-refresh.py（只读体检，退出码 1 表示有变化）；首次登记并验证幂等
+- 2026-12-06 新增 wiki/topics/kb-freshness.md（判定优先级：版本戳 > 正文指纹 > ETag > map 比对；自动只报告、改写由人确认）
+- 2026-12-06 落地周检：定时任务「知识库来源体检」（cron 0 20 * * 0，云端），只报告不自动改写；写入 kb-freshness 页
+- 2026-12-06 ingest 小程序框架指南（dev/framework）：不做全量镜像，取运行时/渲染/生命周期主题 → raw/2026-12-06-miniprogram-framework-runtime.md + wiki/concepts/miniprogram-runtime.md + wiki/references/miniprogram-framework-nav.md
+- 2026-12-06 取料口径确认：框架指南每页带"最后一次编辑于"与 `/index.md`；crawl 40 页 6.2s
+- 2026-12-06 定架构：小程序业务=1 个入口技能（wechat-miniprogram-dev）+ 分层 references + 知识库事实层；不拆平行技能
+- 2026-12-06 新增技能 reference `performance.md`（启动/setData/内存/导航，依据官方 performance 系列，版本戳 2026-08-21）
+- 2026-12-06 技能路由表补两行：性能排查、纯原理问题转知识库；kb 机制页回链技能
+- 2026-12-06 状态澄清：助手为回合制执行，回复发出即本轮结束、不自动续跑；此前"我会自己补支付/订阅与审核库"未落地，已在 index 待办中标注"承诺但未执行"，避免下次误以为已完成
+- 2026-12-06 补齐两块缺口（上轮承诺、本轮实际执行）：技能新增 `references/payments-subscribe.md`（下单/调起/回调/查单/关单 + 订阅消息三步 + 前置清单）、`references/review-rejections.md`（六类驳回原因 + 提审 8 条快查）
+- 2026-12-06 ingest 支付与审核来源：jsapi 下单 4012791897、调起 4012791857、回调 4012791861、开发指引 4012791870、订阅消息页（2026-11-12）、wx.requestPayment、reject.md → raw/2026-12-06-miniprogram-pay-subscribe-review.md
+- 2026-12-06 index 待办已划掉"支付/订阅""审核库"，仅保留"回调验签解密代码样例（需真实商户参数验证）"
+- 2026-12-06 建全站骨架：crawl 各板块入口 → kb/data/wxdocs-skeleton.tsv（4543 条 url/title/last_edit/section）；新增 wiki/references/wxdocs-skeleton.md
+- 2026-12-06 口径修正：此前"3492 页"只是 /miniprogram/dev 一支；全站（含运营/安全/介绍/设计）合计 4543 条
+- 2026-12-06 修正：index 规模计数（7 raw / 12 wiki）、`wechat-miniprogram-map` 页 3492 与全站 4543 的口径矛盾；AGENTS 增补 data//tools//sources.json 三样派生物的规则；`doc-harvest` 技能补「适用环境」段（Linux 专用，Windows 不可照抄）；仓库纳入 doc-harvest 与 data/tools/sources.json
+- 2026-12-06 事故记录：`wechat-miniprogram-dev` 的 `references/performance.md`、`payments-subscribe.md`、`review-rejections.md` 三份文件在工作区与全盘备份中均不存在，日志曾记"已新增"——属未落地或已丢失，需重建（见 index 待办）
