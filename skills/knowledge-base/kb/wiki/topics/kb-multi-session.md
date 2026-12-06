@@ -33,6 +33,16 @@ sources: []
 - 自己新建的页才整页重写；别人建的页只追加小节或改错句。
 - 同一主题两侧都要写时，**事实留在 KB、步骤留在技能**，别两边各抄一份。
 
+## 只在云主机上写（2026-12-06 实证）
+
+Windows 主机上的 `...\.doubaowork\...\.user_skills\` 是**只读镜像**，由计划任务 `DoubaoKB-AutoSync` 每 15 分钟从公开镜像拉一次并覆盖（运行日志 `C:\Users\Administrator\DoubaoWork\kb-sync.log`）。
+
+含义：**在 Windows 上直接改 kb 页或技能文件，最多活 15 分钟就会被同步覆盖**。这不是谁覆盖了谁，是同步机制本身。^[extracted]
+
+- 写操作一律在云主机侧完成，然后推公开镜像，等下一次同步落到 Windows。
+- Windows 侧只做两件事：读，和跑报告式比对（`同步知识库.cmd`）。
+- `log.md` 是唯一例外：同步脚本按"追加不覆盖"处理，但仍以云主机侧为准，勿在 Windows 手写。^[extracted]
+
 ## 版本留痕（已解决）
 
 2026-12-06 云主机 `kb/` 已 `git init` 并持续提交（本地历史），`AGENTS.md`"版本"节同步改成"仅云主机工作副本用 git，Windows 镜像不参与"。^[extracted]
