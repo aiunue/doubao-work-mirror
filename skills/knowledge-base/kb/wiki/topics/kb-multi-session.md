@@ -37,34 +37,36 @@ sources: []
 
 `AGENTS.md` 第 85 行写"本库用 git 管版本"，但本机 `kb/` 下无 `.git`，该承诺未兑现。要么补 git 初始化，要么改掉这句话——属"人可改"范畴，需本人决定。^[ambiguous]
 
-## 三份副本（2026-12-06 实测确认）
+## 副本真相（2026-12-06 傍晚实测，推翻上文旧结论）
 
-同一套技能/知识库在这个账号下存在三个位置，这是"不同会话给出相反答案"的物理原因：^[extracted]
+同一逻辑路径下是**两份物理副本**，不是一份共享磁盘：^[extracted]
 
-1. `.user_skills`（`...\.doubaowork\agent_mode\workspace\.user_skills`）：**云主机与 Windows 是同一份**。在 Windows 上能看到云主机 14:15 建的 `.gitignore`、`tools/wxdocs-skeleton.py`、`wiki/topics/kb-multi-session.md`。
-2. `C:\Users\Administrator\DoubaoWork\skills`：Windows 的本地技能根，**当前为空**。以它为根检索会得出"技能里什么都没有"。
-3. 公开镜像 `aiunue/doubao-work-mirror`：2026-12-06 推送前为 53 个文件、4 处落后本机；推送后已追平（见下节）。^[extracted]
+1. 云主机 `.user_skills/wechat-miniprogram-dev/references/`：11 份（含 13:39/13:44 新增三份）。
+2. Windows 同逻辑路径：8 份，mtime 13:52——三份在对方修整目录时被覆盖丢失。
+3. 公开镜像 `aiunue/doubao-work-mirror`：收敛后 61 个文件，为当前唯一可核对的公共基准。
+
+两边的 git 也是两套历史（云主机 `2c70b50` 系、Windows `31c6e7f` 系），不互通。
 
 判断"哪份最新"不看对话里的话，看三处：文件 mtime、`kb/` 的 git log、镜像 tarball 的文件哈希。
 
+## 权威与写入端（2026-12-06 定稿）
+
+上面那些分叉的根因不是"谁记错了"，而是**没有单一定义权威**。此后按四条执行，不再靠会话之间传话：^[extracted]
+
+1. **权威**：GitHub 仓库 `aiunue/doubao-work-mirror` 为唯一真相源。任何"版本是否最新"以仓库 tarball 的文件哈希为准。
+2. **写入端**：只允许云主机工作区写入技能与知识库；写完即提交、即推送。Windows 副本降为**只读镜像**，只做下拉刷新。
+3. **流动自动**：Windows 定时任务每 15 分钟拉一次；发现本机有独有改动或同路径内容不同时，**拒绝覆盖**并落一份冲突报告，等人工上行为一次提交。云主机侧不反向依赖 Windows。
+4. **校验优先**：同步永远先比哈希、只报告三类差异，删除必须显式 `-Purge`。
+
+**元规则：会话不是协调机制。**任何会话只做"读权威 + 提交"，不得以"另一个对话告诉我的"为事实来源。硬约束的现实原因：Windows 只通 `api.github.com`、不通 `github.com` HTTPS，无法当 git 工作区，因此写入端只能是云主机。
+
 ## 同步脚本已改为报告优先
 
-原脚本 `C:\Users\Administrator\DoubaoWork\sync-doubao-work.ps1` 是"移走旧目录 → 整份复制镜像内容"，会把本机改动无声吃掉（按当时的 4 个差异，跑一次就会回退修正）。^[inferred]
+原脚本 `C:\Users\Administrator\DoubaoWork\sync-doubao-work.ps1` 是"移走旧目录 → 整份复制镜像内容"，会把本机改动无声吃掉（按上面 4 个差异，跑一次就会回退我刚做的修正）。^[inferred]
 
-改造后（2026-12-06 实跑验证）：^[extracted]
+改造后（2026-12-06 实跑两遍验证）：^[extracted]
 
 - 双击 `同步知识库.cmd` = **只报告**：逐文件 sha256 比对，列出「会被覆盖 / 会新增 / 仅本机有」，一个字节不写
 - `同步知识库-应用.cmd` = `-Apply`，先整份备份到 `_bak_<时间戳>` 再只覆盖有差异的文件
 - 本机独有文件默认保留，只有 `-Apply -Purge` 才删
 - 旧脚本留档 `sync-doubao-work.v1-old.ps1.txt`（带"不要运行"标注）
-- 环境坑：cmd 里 `powershell.exe` 5.1 找不到 `Get-FileHash`，已改用纯 .NET SHA256，5.1 下可跑
-
-## 镜像已追平（2026-12-06 15:4x）
-
-授权后用 GitHub 接口直推镜像（aiunue/doubao-work-mirror，main 分支）：提交 `1e8c09c`、`da294a0`，补齐 index/log/doc-harvest/wxdocs-skeleton 四处修正，新增 tools 两个脚本、`.gitignore`、`.gitattributes`。^[extracted]
-
-复检结果：镜像 58 个文件，same 58 / update 0 / new 0 / local only 0，tarball 139KB（含 983KB 骨架表，压缩后）。^[extracted]
-
-推送过程中遇到两个坑，均已修正：一是 PowerShell 追加写 CRLF，导致与镜像字节不一致；二是 here-string 里反引号被当作转义符，吃掉了 URL 首字母。教训：**不要在 PowerShell 里直接改 kb 文件**，优先用 Python 或 git；写含反引号的文本要用单引号字符串。^[inferred]
-
-此后 `-Apply` 才不会回退本机内容；但日常仍建议只用报告模式，只在换机器部署时应用。
