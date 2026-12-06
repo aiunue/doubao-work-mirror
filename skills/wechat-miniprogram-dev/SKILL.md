@@ -25,15 +25,17 @@ description: 微信小程序（含云开发、微信云托管）的工程搭建�
 | 后端跑在微信云托管、要上线 / 回滚 / CI | 读 `references/cloudrun-cli.md`，容器约束见 `references/cloudrun-runtime.md` |
 | 报错、部署失败、访问不通、白屏 | 读 `references/troubleshooting.md`，按报错串查表 |
 | 要上传体验版、做 CI 自动发布、拿上传二维码 | 读 `references/release-pipeline.md`（`miniprogram-ci`，无 GUI 也能传） |
-| 要提审上线、怕审核驳回、搞不清备案/类目/隐私 | 读 `references/go-live-checklist.md`，逐条驳回原因对照 `references/review-rejections.md` |
-| 提审已被驳回、要知道为什么被拒 | 读 `references/review-rejections.md`（六类高频原因 + 自查清单） |
-| 要接微信支付（下单/调起/回调/查单/关单）或订阅消息 | 读 `references/payments-subscribe.md` |
-| 启动慢、卡顿、setData 性能、内存或长列表白屏 | 读 `references/performance.md` |
+| 要提审上线、怕审核驳回、搞不清备案/类目/隐私 | 读 `references/go-live-checklist.md`；被驳回或想预检读 `references/review-rejections.md` |
+| 接微信支付、退款、订阅消息 | 读 `references/payments-subscribe.md`（含必须本人操作的前置清单与三条实现路径） |
 | “某个 API / 组件 / 配置怎么写” | 用下方“文档现查”的 URL 模板抓原文，不要凭记忆答字段 |
 | 页面结构、生命周期、分包、自定义组件 | 读 `references/project-structure.md` |
+| 卡顿、首屏慢、内存涨、启动慢 | 读 `references/performance.md`；机制背景见知识库 `wiki/concepts/miniprogram-runtime.md`（5s 挂起 / 30min 销毁 / Skyline 与 glass-easel 绑定） |
+| 只想弄清“为什么会这样”而不是要改代码 | 先查知识库 `index.md`（`miniprogram-runtime`、`miniprogram-framework-nav`），别在技能里刨原理解释 |
 | 云开发后端：环境管理、数据库、云函数、存储、AI 模型调用、CloudBase MCP/CLI | 转同级技能 `cloudbase`：读 `/home/user/.doubao/agent_mode/workspace/.user_skills/cloudbase/SKILL.md`，它的 `references/` 按平台拆了子技能（`miniprogram-development`、`auth-wechat-miniprogram`、`cloud-functions`、`cloudrun-development` 等），按需只读一份 |
 
 **分工**：本技能负责“小程序前端 + 工程配置 + 云托管部署排错”，`cloudbase` 负责“云开发后端与 CloudBase 工具链”。两者都涉及小程序时，先用本技能定结构和页面，再转 `cloudbase` 接后端，不要同时读两套总览。
+
+**与知识库的分工**：本技能只放“怎么做到”；“为什么这样、参数口径什么时候会变”在知识库 `knowledge-base/kb/`（机制页 `wiki/concepts/miniprogram-runtime.md`、分区地图 `wiki/references/miniprogram-framework-nav.md`）。需要引用事实时写“见 kb/xxx”，不要把数值抄进技能，避免官方一改两处都过期。
 
 ## 开发主流程
 
