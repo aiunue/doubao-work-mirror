@@ -2,7 +2,7 @@
 title: 知识库的保鲜机制
 type: topic
 tags: [知识库, 维护, 自动化]
-updated: 2026-12-06
+updated: 2026-12-07
 ttl: none
 sources: [raw/2026-12-06-firecrawl-local-bench.md]
 ---
@@ -14,8 +14,9 @@ sources: [raw/2026-12-06-firecrawl-local-bench.md]
 ## 三层结构
 
 1. **来源登记**：`kb/sources.json` 每一条记 url、对应的 raw/wiki 页、`captured`（上次核对日）、`last_edit`（页面自带版本戳）、`hash`（规范化正文指纹）、`ttl_days`。
-2. **定期检测**：`python3 kb/tools/kb-refresh.py` 逐条拉取，比对版本戳/指纹/ttl，只打印报告，退出码 1 表示有变化。`--update` 才写入新指纹，raw 不动。
-3. **确认后改写**：只有我判断"事实变了"才动 wiki；单纯措辞/排版变化只更新指纹与核对日期。
+2. **动态页例外（2026-12-07 补）**：第三方文章页（掘金/36氪等）挂着阅读数、评论、风控跳转，正文指纹每次都不同。此类来源在 `sources.json` 标 `"dynamic": true`，体检只做 ttl 复核、跳过指纹，避免每周误报；事实是否变，靠 ttl 到期时人工重读正文判断。
+3. **定期检测**：`python3 kb/tools/kb-refresh.py` 逐条拉取，比对版本戳/指纹/ttl，只打印报告，退出码 1 表示有变化。`--update` 才写入新指纹，raw 不动。
+4. **确认后改写**：只有我判断"事实变了"才动 wiki；单纯措辞/排版变化只更新指纹与核对日期。
 
 ## 判定优先级（成本从低到高）
 

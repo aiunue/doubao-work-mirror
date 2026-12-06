@@ -1,5 +1,5 @@
 {
-  "note": "知识库来源清单：kb-refresh.py 读它做变更检测。captured=上次核对日期，last_edit=页面自带版本戳，hash=规范化正文指纹",
+  "note": "知识库来源清单：kb-refresh.py 读它做变更检测。captured=上次核对日期，last_edit=页面自带版本戳，hash=规范化正文指纹；dynamic=true 表示动态页，跳过指纹只做 ttl",
   "sources": [
     {
       "id": "wx-miniprogram-ci",
@@ -130,6 +130,30 @@
       "captured": "2026-12-06",
       "last_edit": null,
       "hash": "e56f8744df14"
+    },
+    {
+      "id": "douyin-interest-card-official",
+      "url": "https://juejin.cn/post/7714549212150792232",
+      "raw": "raw/2026-12-06-douyin-interest-card-official.md",
+      "wiki": "wiki/topics/douyin-interest-card.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-12-02",
+      "hash": "71baefdc839f",
+      "dynamic": true,
+      "note": "第三方文章页（掘金/36氪），页面含动态计数与风控跳转，指纹不可靠；事实变更靠 ttl 到期人工复核"
+    },
+    {
+      "id": "douyin-interest-card-external",
+      "url": "https://36kr.com/p/3978624803116675",
+      "raw": "raw/2026-12-06-douyin-interest-card-external.md",
+      "wiki": "wiki/topics/douyin-interest-card.md",
+      "ttl_days": 90,
+      "captured": "2026-12-06",
+      "last_edit": "2026-12-06",
+      "hash": "9cdc3b3f0b4e",
+      "dynamic": true,
+      "note": "第三方文章页（掘金/36氪），页面含动态计数与风控跳转，指纹不可靠；事实变更靠 ttl 到期人工复核"
     }
   ]
 }

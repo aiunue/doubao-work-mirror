@@ -63,6 +63,9 @@ def main() -> int:
                 verdict, is_change = "版本戳未变", False
             else:
                 verdict, is_change = f"页面已更新 {s['last_edit']}→{now_edit}", True
+        elif s.get("dynamic"):
+            # 第三方文章页：含阅读数/评论/风控跳转，正文指纹不可靠，只做 ttl 复核
+            verdict, is_change = "动态页面（跳过指纹）", False
         elif s.get("hash"):
             if now_hash == s["hash"]:
                 verdict, is_change = "正文未变", False
