@@ -30,5 +30,11 @@
 - 2026-12-06 index 待办已划掉"支付/订阅""审核库"，仅保留"回调验签解密代码样例（需真实商户参数验证）"
 - 2026-12-06 建全站骨架：crawl 各板块入口 → kb/data/wxdocs-skeleton.tsv（4543 条 url/title/last_edit/section）；新增 wiki/references/wxdocs-skeleton.md
 - 2026-12-06 口径修正：此前"3492 页"只是 /miniprogram/dev 一支；全站（含运营/安全/介绍/设计）合计 4543 条
-- 2026-12-06 修正：index 规模计数（7 raw / 12 wiki）、`wechat-miniprogram-map` 页 3492 与全站 4543 的口径矛盾；AGENTS 增补 data//tools//sources.json 三样派生物的规则；`doc-harvest` 技能补「适用环境」段（Linux 专用，Windows 不可照抄）；仓库纳入 doc-harvest 与 data/tools/sources.json
-- 2026-12-06 事故记录：`wechat-miniprogram-dev` 的 `references/performance.md`、`payments-subscribe.md`、`review-rejections.md` 三份文件在工作区与全盘备份中均不存在，日志曾记"已新增"——属未落地或已丢失，需重建（见 index 待办）
+- 2026-12-06 建重建脚本 tools/wxdocs-skeleton.py（--quick 冒烟 20s 通过；--update 归档旧表）并挂季度定时任务「小程序文档骨架重建」（1/4/7/10 月 1 日 21:30）
+- 2026-12-06 14:2x 发现并发会话（38458721184407298, 13:26）已在本库新增 wxcloud-cli/miniprogram-ci/backend-selection/workbuddy-miniprogram/llm-wiki-pattern 五页并改写 AGENTS/index/sources；本会话停止重复取料，改为一致性收口 [s-38458721523075330]
+- 2026-12-06 14:2x 修正 index 计数：来源 8→13（sources.json 实为 13 条）、地图页 3492→4543；新增 wiki/topics/kb-multi-session.md 定义并发写入约定 [s-38458721523075330]
+- 2026-12-06 14:27 新增 tools/kb-write-check.py（动笔前自检：未提交改动/最近提交/24h 内变更文件），约定页同步补"一条命令先看状态" [s-38458721523075330]
+- 2026-12-06 14:5x 实测三份副本：`.user_skills` vm 与 Windows 同一份；Windows 本地根 `DoubaoWork\skills` 为空；公开镜像 53 文件、4 处落后本机、缺 3 个本机文件 [s-38458721523075330]
+- 2026-12-06 14:5x 改造 Windows 同步脚本为报告优先（默认零写入；-Apply 先整份备份；本机独有默认保留；-Purge 才删；.git 不计入），实跑两遍；旧脚本留档 v1-old.ps1.txt，新增 同步知识库-应用.cmd [s-38458721523075330]
+- 2026-12-06 15:0x 实测发现双击入口的隐性坑：cmd 里 powershell.exe 5.1 找不到 Get-FileHash（模块自动加载不可用），脚本第 3 步报错；改为纯 .NET SHA256 后 5.1 下跑通，报告输出正常 [s-38458721523075330]
+- 2026-12-06 15:0x 双击实测：同步知识库.cmd 跑通并确认零写入（225 个文件哈希前后一致）；新增 同步说明.txt 说明三份副本与两个入口；镜像仍落后本机 4 文件 [s-38458721523075330]

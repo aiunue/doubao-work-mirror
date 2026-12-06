@@ -8,6 +8,13 @@ description: "把整站/整段官方文档批量抓到本地，产出可直接�
 
 目标：一条命令把某段文档抓成本地 md（带 url/title），再交给知识库 ingest，而不是一页页读。
 
+## 适用环境（先确认，别照抄命令）
+
+- 本技能的命令按 **Linux / 云主机**写：依赖 bash 与 `firecrawl-local`（装在 `~/.cargo/bin`）。
+- **Windows 主机**（DoubaoWork 本地环境）没有 bash、也没有 `firecrawl-local`：下面的命令不能直接跑。那里改用「原生网页抓取」或直接取站点自带的 `/index.md` 单页源；Windows 侧命令语法是 PowerShell（`Invoke-WebRequest`、`tar.exe -xzf`），不要贴 bash 片段。
+- 判断口径：`command -v firecrawl-local` 有输出才走本技能的 crawl/scrape 路径。
+- 实测数据（每页耗时、crawl 对比）不写在这里，见知识库 `wiki/topics/doc-harvest-workflow`。
+
 ## 前置检查
 
 1. 工具在位：`command -v firecrawl-local || export PATH="$HOME/.cargo/bin:$PATH"`（云主机已装在 `~/.cargo/bin`）。
