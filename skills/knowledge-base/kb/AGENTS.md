@@ -8,7 +8,7 @@
 
 ## 三层结构
 
-本库位于技能 `knowledge-base` 目录下的 `kb/`，随账号跨环境同步（云主机与 Windows 各有同一份挂载）。
+本库位于技能 `knowledge-base` 目录下的 `kb/`。**云主机与 Windows 各有一份独立副本，不是共享磁盘**；唯一真相源是 GitHub 仓库 `aiunue/doubao-work-mirror`，写入端只留云主机，Windows 是只读镜像（详见 `wiki/topics/kb-multi-session.md`）。*（2026-12-06 事实性更正，由 Agent 执行并留痕，本人可回退）*
 
 ```
 kb/
@@ -94,4 +94,4 @@ sources: [raw/2026-12-06-wxcloud-cli.md]
 
 ## 版本
 
-本库用 git 管版本，每次批量整理后提交一次，便于 diff 与回滚。
+云主机工作副本用 git 管版本，每次批量整理后提交一次，便于 diff 与回滚；Windows 镜像副本不参与 git（它只从仓库下拉）。
