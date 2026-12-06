@@ -43,17 +43,28 @@ sources: []
 
 1. `.user_skills`（`...\.doubaowork\agent_mode\workspace\.user_skills`）：**云主机与 Windows 是同一份**。在 Windows 上能看到云主机 14:15 建的 `.gitignore`、`tools/wxdocs-skeleton.py`、`wiki/topics/kb-multi-session.md`。
 2. `C:\Users\Administrator\DoubaoWork\skills`：Windows 的本地技能根，**当前为空**。以它为根检索会得出"技能里什么都没有"。
-3. 公开镜像 `aiunue/doubao-work-mirror`：53 个文件，**落后本机**——4 个文件的内容比本机旧（`index.md`、`log.md`、`doc-harvest/SKILL.md`、`wxdocs-skeleton.md`），3 个本机文件镜像里没有（`tools/wxdocs-skeleton.py`、`kb-multi-session.md`、`.gitignore`）。^[extracted]
+3. 公开镜像 `aiunue/doubao-work-mirror`：2026-12-06 推送前为 53 个文件、4 处落后本机；推送后已追平（见下节）。^[extracted]
 
 判断"哪份最新"不看对话里的话，看三处：文件 mtime、`kb/` 的 git log、镜像 tarball 的文件哈希。
 
 ## 同步脚本已改为报告优先
 
-原脚本 `C:\Users\Administrator\DoubaoWork\sync-doubao-work.ps1` 是"移走旧目录 → 整份复制镜像内容"，会把本机改动无声吃掉（按上面 4 个差异，跑一次就会回退我刚做的修正）。^[inferred]
+原脚本 `C:\Users\Administrator\DoubaoWork\sync-doubao-work.ps1` 是"移走旧目录 → 整份复制镜像内容"，会把本机改动无声吃掉（按当时的 4 个差异，跑一次就会回退修正）。^[inferred]
 
-改造后（2026-12-06 实跑两遍验证）：^[extracted]
+改造后（2026-12-06 实跑验证）：^[extracted]
 
 - 双击 `同步知识库.cmd` = **只报告**：逐文件 sha256 比对，列出「会被覆盖 / 会新增 / 仅本机有」，一个字节不写
 - `同步知识库-应用.cmd` = `-Apply`，先整份备份到 `_bak_<时间戳>` 再只覆盖有差异的文件
 - 本机独有文件默认保留，只有 `-Apply -Purge` 才删
 - 旧脚本留档 `sync-doubao-work.v1-old.ps1.txt`（带"不要运行"标注）
+- 环境坑：cmd 里 `powershell.exe` 5.1 找不到 `Get-FileHash`，已改用纯 .NET SHA256，5.1 下可跑
+
+## 镜像已追平（2026-12-06 15:4x）
+
+授权后用 GitHub 接口直推镜像（aiunue/doubao-work-mirror，main 分支）：提交 `1e8c09c`、`da294a0`，补齐 index/log/doc-harvest/wxdocs-skeleton 四处修正，新增 tools 两个脚本、`.gitignore`、`.gitattributes`。^[extracted]
+
+复检结果：镜像 58 个文件，same 58 / update 0 / new 0 / local only 0，tarball 139KB（含 983KB 骨架表，压缩后）。^[extracted]
+
+推送过程中遇到两个坑，均已修正：一是 PowerShell 追加写 CRLF，导致与镜像字节不一致；二是 here-string 里反引号被当作转义符，吃掉了 URL 首字母。教训：**不要在 PowerShell 里直接改 kb 文件**，优先用 Python 或 git；写含反引号的文本要用单引号字符串。^[inferred]
+
+此后 `-Apply` 才不会回退本机内容；但日常仍建议只用报告模式，只在换机器部署时应用。
