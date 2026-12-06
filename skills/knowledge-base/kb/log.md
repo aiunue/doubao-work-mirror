@@ -9,3 +9,4 @@
 - 2026-12-06 ingest: Firecrawl Local（X 帖子 + changelog 脚注 + crates.io README + 实测文章）→ raw/2026-12-06-firecrawl-local-crawl.md, wiki/references/firecrawl-local.md
 - 2026-12-06 库迁入技能目录 kb/，随账号跨环境同步（原项目目录改为软链）
 - 2026-12-06 确立同步方式：事实源在云主机 kb/，跨机器靠版本化资产包（tar.gz）发布；GitHub 私有库 aiunue/doubao-work 已建但未接入推送凭据
+- 2026-12-06 远端已接通：GitHub 私有库 `aiunue/doubao-work`（main 分支），含 skills/knowledge-base（含 kb/）与 skills/wechat-miniprogram-dev；同步协议见仓库 README.md
