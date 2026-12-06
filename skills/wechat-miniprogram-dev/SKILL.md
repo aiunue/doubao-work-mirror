@@ -25,7 +25,10 @@ description: 微信小程序（含云开发、微信云托管）的工程搭建�
 | 后端跑在微信云托管、要上线 / 回滚 / CI | 读 `references/cloudrun-cli.md`，容器约束见 `references/cloudrun-runtime.md` |
 | 报错、部署失败、访问不通、白屏 | 读 `references/troubleshooting.md`，按报错串查表 |
 | 要上传体验版、做 CI 自动发布、拿上传二维码 | 读 `references/release-pipeline.md`（`miniprogram-ci`，无 GUI 也能传） |
-| 要提审上线、怕审核驳回、搞不清备案/类目/隐私 | 读 `references/go-live-checklist.md` |
+| 要提审上线、怕审核驳回、搞不清备案/类目/隐私 | 读 `references/go-live-checklist.md`，逐条驳回原因对照 `references/review-rejections.md` |
+| 提审已被驳回、要知道为什么被拒 | 读 `references/review-rejections.md`（六类高频原因 + 自查清单） |
+| 要接微信支付（下单/调起/回调/查单/关单）或订阅消息 | 读 `references/payments-subscribe.md` |
+| 启动慢、卡顿、setData 性能、内存或长列表白屏 | 读 `references/performance.md` |
 | “某个 API / 组件 / 配置怎么写” | 用下方“文档现查”的 URL 模板抓原文，不要凭记忆答字段 |
 | 页面结构、生命周期、分包、自定义组件 | 读 `references/project-structure.md` |
 | 云开发后端：环境管理、数据库、云函数、存储、AI 模型调用、CloudBase MCP/CLI | 转同级技能 `cloudbase`：读 `/home/user/.doubao/agent_mode/workspace/.user_skills/cloudbase/SKILL.md`，它的 `references/` 按平台拆了子技能（`miniprogram-development`、`auth-wechat-miniprogram`、`cloud-functions`、`cloudrun-development` 等），按需只读一份 |

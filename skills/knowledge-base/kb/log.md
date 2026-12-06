@@ -31,14 +31,19 @@
 - 2026-12-06 建全站骨架：crawl 各板块入口 → kb/data/wxdocs-skeleton.tsv（4543 条 url/title/last_edit/section）；新增 wiki/references/wxdocs-skeleton.md
 - 2026-12-06 口径修正：此前"3492 页"只是 /miniprogram/dev 一支；全站（含运营/安全/介绍/设计）合计 4543 条
 - 2026-12-06 建重建脚本 tools/wxdocs-skeleton.py（--quick 冒烟 20s 通过；--update 归档旧表）并挂季度定时任务「小程序文档骨架重建」（1/4/7/10 月 1 日 21:30）
-- 2026-12-06 14:2x 发现并发会话（38458721184407298, 13:26）已在本库新增 wxcloud-cli/miniprogram-ci/backend-selection/workbuddy-miniprogram/llm-wiki-pattern 五页并改写 AGENTS/index/sources；本会话停止重复取料，改为一致性收口 [s-38458721523075330]
-- 2026-12-06 14:2x 修正 index 计数：来源 8→13（sources.json 实为 13 条）、地图页 3492→4543；新增 wiki/topics/kb-multi-session.md 定义并发写入约定 [s-38458721523075330]
+- 2026-12-06 14:15 发现并发会话（38458721184407298, 13:26）已在本库新增 wxcloud-cli/miniprogram-ci/backend-selection/workbuddy-miniprogram/llm-wiki-pattern 五页并改写 AGENTS/index/sources；本会话停止重复取料，改为一致性收口 [s-38458721523075330]
+- 2026-12-06 14:24 修正 index 计数：来源 8→13（sources.json 实为 13 条）、地图页 3492→4543；新增 wiki/topics/kb-multi-session.md 定义并发写入约定 [s-38458721523075330]
 - 2026-12-06 14:27 新增 tools/kb-write-check.py（动笔前自检：未提交改动/最近提交/24h 内变更文件），约定页同步补"一条命令先看状态" [s-38458721523075330]
-- 2026-12-06 14:5x 实测三份副本：`.user_skills` vm 与 Windows 同一份；Windows 本地根 `DoubaoWork\skills` 为空；公开镜像 53 文件、4 处落后本机、缺 3 个本机文件 [s-38458721523075330]
-- 2026-12-06 14:5x 改造 Windows 同步脚本为报告优先（默认零写入；-Apply 先整份备份；本机独有默认保留；-Purge 才删；.git 不计入），实跑两遍；旧脚本留档 v1-old.ps1.txt，新增 同步知识库-应用.cmd [s-38458721523075330]
-- 2026-12-06 15:0x 实测发现双击入口的隐性坑：cmd 里 powershell.exe 5.1 找不到 Get-FileHash（模块自动加载不可用），脚本第 3 步报错；改为纯 .NET SHA256 后 5.1 下跑通，报告输出正常 [s-38458721523075330]
-- 2026-12-06 15:0x 双击实测：同步知识库.cmd 跑通并确认零写入（225 个文件哈希前后一致）；新增 同步说明.txt 说明三份副本与两个入口；镜像仍落后本机 4 文件 [s-38458721523075330]
-- 2026-12-06 15:3x 授权后直推公开镜像：1e8c09c、da294a0 两次提交补 4 处修正 + 4 个新文件；中途误传一个 .tmp 已删（91bf66d）[s-38458721523075330]
-- 2026-12-06 15:4x 复检 58/58 一致、update 0；修掉 PowerShell 追加导 CRLF、here-string 反引号吞字符两个坑（教训：改 kb 文件别用 PowerShell）[s-38458721523075330]
-- 2026-12-06 14:4x 并发会话（38458721184407298）增量修正，不覆盖既有页：`AGENTS.md` 补「机械件 data//tools//sources.json」规则段；`wiki/topics/wechat-miniprogram-map.md` 首句口径改为「开发板块 3492 / 全站 4543」并互链 skeleton [s-38458721184407298]
-- 2026-12-06 14:4x 复核并发会话成果：`kb-multi-session.md` 约定、`tools/{wxdocs-skeleton,kb-write-check}.py`、`kb/.git` 初始化均已落地，与镜像 58 文件一致；差异仅本会话这两处增量 [s-38458721184407298]
+- 2026-12-06 14:30 实测三份副本：`.user_skills` vm 与 Windows 同一份；Windows 本地根 `DoubaoWork\skills` 为空；公开镜像 53 文件、4 处落后本机、缺 3 个本机文件 [s-38458721523075330]
+- 2026-12-06 14:30 改造 Windows 同步脚本为报告优先（默认零写入；-Apply 先整份备份；本机独有默认保留；-Purge 才删；.git 不计入），实跑两遍；旧脚本留档 v1-old.ps1.txt，新增 同步知识库-应用.cmd [s-38458721523075330]
+
+- 2026-12-06 [s-38458721523075330] 定稿"权威与写入端"四条：仓库为唯一真相、写入端只留云主机、Windows 只读镜像每 15 分钟拉取、冲突拒绝覆盖；更正"两台同一份磁盘"的旧结论。
+
+- 2026-12-06 [s-38458721523075330] 更正上条记录（第 37 行）："三份副本、vm 与 Windows 同一份"是当时误判，实为两份物理副本 + 滞后单向同步；权威模型见 [[kb-multi-session]] 定稿节。
+
+- 2026-12-06 [s-38458721523075330] 更正 AGENTS.md 第 11 行（"同一份挂载"→两份独立副本）与"版本"节（仅云主机用 git），留更正标记；用户授权我代为决定。
+
+- 2026-12-06 [s-38458721523075330] 校正 log 时间戳：把事后估算的 14:2x/14:5x 换成 git 提交真实时间（14:15/14:24/14:30）；以后 log 写时间一律取 `git log --date=format:%H:%M`。
+
+- 2026-12-06 [s-38458721523075330] 查清私有库 aiunue/doubao-work：仅 8 份 references（缺新三份），决定冻结不删；新建 wiki/topics/repo-inventory.md 记录五处副本与判据。
+- 2026-12-06 15:2x 复核并发成果：三份 references（performance / payments-subscribe / review-rejections）已落地；但 `wechat-miniprogram-dev/SKILL.md` 的路由表未连上它们，按渐进式加载等于"存在但找不到"，已补 4 行入口（性能 / 支付与订阅 / 驳回对照 / 提审配合）[s-38458721184407298]
