@@ -48,3 +48,4 @@
 - 2026-12-06 [s-38458721523075330] 查清私有库 aiunue/doubao-work：仅 8 份 references（缺新三份），决定冻结不删；新建 wiki/topics/repo-inventory.md 记录五处副本与判据。
 - 2026-12-06 15:2x 复核并发成果：三份 references（performance / payments-subscribe / review-rejections）已落地；但 `wechat-miniprogram-dev/SKILL.md` 的路由表未连上它们，按渐进式加载等于"存在但找不到"，已补 4 行入口（性能 / 支付与订阅 / 驳回对照 / 提审配合）[s-38458721184407298]
 - 2026-12-06 15:3x 实证并写进约定页 `kb-multi-session`：「Windows 侧是只读镜像，计划任务 DoubaoKB-AutoSync 每 15 分钟覆盖；在 Windows 手改 kb/技能最多存活 15 分钟」——此前把三次被覆盖误记成"并发会话覆盖"，实为同步机制 [s-38458721184407298]
+- 2026-12-06 15:2x 核实 Windows 端 Python：`python` 3.13.18 可用、`py` 不存在、node v22.23.2；`AGENTS.md` 机械件表据此把"未验证"改为已核实结论 [s-38458721184407298]

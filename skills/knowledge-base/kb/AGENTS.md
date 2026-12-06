@@ -32,7 +32,7 @@ kb/
 | 路径 | 是什么 | 维护方式 |
 |---|---|---|
 | `data/wxdocs-skeleton.tsv` | 官方站 4543 条 URL 骨架（url/title/last_edit/section） | 由 `tools/wxdocs-skeleton.py` 整份重建，**不手工编辑**；约 1MB，允许进版本库 |
-| `tools/wxdocs-skeleton.py`、`tools/kb-refresh.py`、`tools/kb-write-check.py` | 骨架重建、来源变更检测、动笔前自检 | 手工维护脚本；运行依赖 Python 3（Windows 端未验证 python 是否可用） |
+| `tools/wxdocs-skeleton.py`、`tools/kb-refresh.py`、`tools/kb-write-check.py` | 骨架重建、来源变更检测、动笔前自检 | 手工维护脚本；运行依赖 Python 3。已核实：云主机与 Windows 均可用（Windows 为 `python 3.13.18`，`py` 启动器不存在，请用 `python`）、node v22 |
 | `sources.json` | 来源登记表：url、对应 raw/wiki、ttl_days、captured、last_edit、hash | 每次 ingest 新来源时补一条；它是 lint 与刷新的唯一依据 |
 
 这三样是**派生物**，删了可由来源重建，因此 `raw/` 的只读约束不适用于它们；但改口径必须同步改 `sources.json`，否则检测会失真。
