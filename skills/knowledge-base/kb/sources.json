@@ -154,6 +154,162 @@
       "hash": "9cdc3b3f0b4e",
       "dynamic": true,
       "note": "第三方文章页（掘金/36氪），页面含动态计数与风控跳转，指纹不可靠；事实变更靠 ttl 到期人工复核"
+    },
+    {
+      "id": "stickman-video-director",
+      "url": "https://github.com/kaomei/stickman-video-director",
+      "raw": "raw/2026-12-07-stickman-video-director.md",
+      "wiki": "wiki/topics/douyin-github-projects.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": "2026-12-02",
+      "hash": "",
+      "dynamic": true,
+      "note": "GitHub 仓库页 Star/Fork/版本为动态计数；事实变更靠 ttl 到期人工复核；原始来源为抖音视频 7716096057540758825"
+    },
+    {
+      "id": "clipcat-skill",
+      "url": "https://clipcat.ai/zh/tiktok/openclaw",
+      "raw": "raw/2026-12-07-clipcat-skill.md",
+      "wiki": "wiki/references/clipcat-skill.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": "",
+      "dynamic": true,
+      "note": "线索类候选；官网案例数/计费为动态口径，靠 ttl 到期人工复核；原始来源为抖音图文截图"
+    },
+    {
+      "id": "godot-download-archive",
+      "url": "https://godotengine.org/download/archive/",
+      "raw": "raw/2026-12-07-godot-engine.md",
+      "wiki": "wiki/topics/godot-engine.md",
+      "ttl_days": 90,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "godot-4-8-beta1",
+      "url": "https://godotengine.org/article/dev-snapshot-godot-4-8-beta-1/",
+      "raw": "raw/2026-12-07-godot-engine.md",
+      "wiki": "wiki/topics/godot-engine.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "godot-47-features-thirdparty",
+      "url": "https://godotawesome.com/godot-4-7-features/",
+      "raw": "raw/2026-12-07-godot-engine.md",
+      "wiki": "wiki/topics/godot-engine.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "w4-games-series-b-tencent",
+      "url": "https://www.w4games.com/blog/w4-games-news-2/w4-games-raises-18-million-to-accelerate-international-presence-55",
+      "raw": "raw/2026-12-07-godot-engine.md",
+      "wiki": "wiki/topics/godot-engine.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "godot-console-porting-donation",
+      "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
+      "raw": "raw/2026-12-07-godot-engine.md",
+      "wiki": "wiki/topics/godot-engine.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "godot-mobile-update-2026-04",
+      "url": "https://godotengine.org/article/godot-mobile-update-apr-2026/",
+      "raw": "raw/2026-12-07-godot-engine.md",
+      "wiki": "wiki/topics/godot-engine.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "wx-minigame-code-package",
+      "url": "https://developers.weixin.qq.com/minigame/dev/guide/base-ability/code-package.html",
+      "raw": "raw/2026-12-07-godot-minigame-platforms.md",
+      "wiki": "wiki/topics/godot-minigame.md",
+      "ttl_days": 90,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "douyin-minigame-godot-guide",
+      "url": "https://developer.open-douyin.com/docs/resource/zh-CN/mini-game/develop/guide/game-engine/godot/",
+      "raw": "raw/2026-12-07-godot-minigame-platforms.md",
+      "wiki": "wiki/topics/godot-minigame.md",
+      "ttl_days": 90,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "douyin-sidebar-revisit",
+      "url": "https://partner.open-douyin.com/docs/resource/zh-CN/mini-game/operation1/user-ops/-retention/sidebar",
+      "raw": "raw/2026-12-07-godot-minigame-platforms.md",
+      "wiki": "wiki/topics/godot-minigame.md",
+      "ttl_days": 90,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "anrans-godot-minigame-repo",
+      "url": "https://github.com/AnranS/godot_for_minigame",
+      "raw": "raw/2026-12-07-godot-minigame-platforms.md",
+      "wiki": "wiki/topics/godot-minigame.md",
+      "ttl_days": 90,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "wx-minigame-ad-conditions",
+      "url": "https://developers.weixin.qq.com/minigame/dev/guide/open-ability/ad/ad",
+      "raw": "raw/2026-12-07-godot-minigame-platforms.md",
+      "wiki": "wiki/topics/godot-minigame.md",
+      "ttl_days": 90,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
+    },
+    {
+      "id": "cppcc-soft-copyright",
+      "url": "https://www.ccopyright.com/index.php?optionid=1079",
+      "raw": "raw/2026-12-07-godot-minigame-platforms.md",
+      "wiki": "wiki/topics/godot-minigame.md",
+      "ttl_days": 180,
+      "captured": "2026-12-07",
+      "last_edit": null,
+      "hash": null,
+      "dynamic": true
     }
   ]
 }
