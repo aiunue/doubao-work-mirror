@@ -49,3 +49,17 @@
 - 2026-12-06 15:2x 复核并发成果：三份 references（performance / payments-subscribe / review-rejections）已落地；但 `wechat-miniprogram-dev/SKILL.md` 的路由表未连上它们，按渐进式加载等于"存在但找不到"，已补 4 行入口（性能 / 支付与订阅 / 驳回对照 / 提审配合）[s-38458721184407298]
 - 2026-12-06 15:3x 实证并写进约定页 `kb-multi-session`：「Windows 侧是只读镜像，计划任务 DoubaoKB-AutoSync 每 15 分钟覆盖；在 Windows 手改 kb/技能最多存活 15 分钟」——此前把三次被覆盖误记成"并发会话覆盖"，实为同步机制 [s-38458721184407298]
 - 2026-12-06 15:2x 核实 Windows 端 Python：`python` 3.13.18 可用、`py` 不存在、node v22.23.2；`AGENTS.md` 机械件表据此把"未验证"改为已核实结论 [s-38458721184407298]
+
+- 2026-12-06 19:4x 调研抖音兴趣卡并落盘：新增 raw/2026-12-06-douyin-interest-card-official.md（官方全面开放公告：三命题、好玩好用好看、收藏/分享数据门槛、12-01~12-18 招募窗口）、raw/2026-12-06-douyin-interest-card-external.md（产品形态第三方观察+Feed直玩设计规范）；新建 wiki/topics/douyin-interest-card.md；index 与 sources.json 同步。[s-38458775387567362]
+
+- 2026-12-07 09:4x 开源补缺调研落盘：新建 wiki/topics/oss-gap-fill-miniprogram.md 与 raw/2026-12-07-oss-alternatives-miniprogram.md，index 同步（15 来源 / 16 wiki 页）；sources.json 未登记，待 kb-refresh 补 hash。结论：仅"无 GUI 跑开发者工具"有开源解（msojocs/wechat-web-devtools-linux，CLI 模式），后端开源受备案域名硬约束不换栈。
+
+- 2026-12-07 12:4x 抖音视频抓取落盘：视频 7716096057540758825（作者「赛博自由老爹」），提取并核验仓库 kaomei/stickman-video-director（MIT，Agent Skill，火柴人动画视频工作流）；新建 raw/2026-12-07-stickman-video-director.md（含 ASR 全量逐字稿）与 wiki/topics/douyin-github-projects.md（抖音抓取项目清单，按日期归档）；index 同步（16 来源 / 17 wiki 页），sources.json 已登记（dynamic，hash 待补）。[s-38458753958728962]
+
+- 2026-12-07 12:1x 建立「线索类素材」收录机制：AGENTS.md 补三类区分、三问判定、线索卡片五段格式与流转规则；index.md 新增「线索收藏」分组。首条样板：clipcat-skill（TikTok 带货爆款复刻 Agent 技能，待了解），raw/2026-12-07-clipcat-skill.md + wiki/references/clipcat-skill.md，sources.json 已登记（dynamic，ttl 180d）。
+
+- 2026-12-07 16:4x Godot 引擎调研落盘：新建 raw/2026-12-07-godot-engine.md 与 wiki/topics/godot-engine.md（版本节奏、4.7/4.8 特性、腾讯领投 W4 1800 万美元、W4 把主机移植技术捐给基金会、移动端崩溃率 <1%、市场份额 7.1%、场景选型判据）；index 同步（23 来源 / 19 wiki 页），sources.json 补 6 条（dynamic，hash 待补）。结论：Godot 已够用于 2D/中小 3D/买断制手游，短板剩 3A 级写实 3D、重内购 F2P 的 SDK 生态、国内人才供给。
+
+- 2026-12-07 17:3x Godot 小游戏准备落盘：新建 raw/2026-12-07-godot-minigame-platforms.md 与 wiki/topics/godot-minigame.md（微信/抖音包体口径、抖音必接侧边栏复访、官方仅支持 Godot 4.5、社区插件 4.7.2 双端、无系统字体须内嵌子集 CJK、软著 60 日法定期限、流量主 UV>500 门槛、可用开源项目清单）；index 同步（29 来源 / 20 wiki 页），sources.json 补 6 条。产出交付物「Godot小游戏-开工前准备清单.md」。
+
+- 2026-12-07 22:1x agent-brain 迁移落盘：经三轮子代理评审（首轮未过→二次有条件通过→三次放行）。AGENTS.md 新增 Profile 层规则（四页拆分、豁免 sources/溯源、脱敏红线与 5 条泄露路径、三方分工与冲突优先级、线索防污染口径、profile 专属 lint 口径）；新建 wiki/profile/ 四页空模板（me/preferences/voice/taste，mirror: platform，无 sources）；references 登记 agent-brain-skill 仓库卡与 multi-agent-parallel-gap 差距卡；index 同步（29 来源 / 26 wiki 页）。profile 内容待采访填写；跨环境推送闭环待实测。
