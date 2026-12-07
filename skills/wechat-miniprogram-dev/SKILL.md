@@ -29,6 +29,7 @@ description: 微信小程序（含云开发、微信云托管）的工程搭建�
 | 接微信支付、退款、订阅消息 | 读 `references/payments-subscribe.md`（含必须本人操作的前置清单与三条实现路径） |
 | “某个 API / 组件 / 配置怎么写” | 用下方“文档现查”的 URL 模板抓原文，不要凭记忆答字段 |
 | 页面结构、生命周期、分包、自定义组件 | 读 `references/project-structure.md` |
+| 写单测 / 想自动化验收 / 判断"没有开发者工具能测到哪一步" | 读 `references/testing.md`（组件单测无需开发者工具，页面 E2E 必须要有） |
 | 卡顿、首屏慢、内存涨、启动慢 | 读 `references/performance.md`；机制背景见知识库 `wiki/concepts/miniprogram-runtime.md`（5s 挂起 / 30min 销毁 / Skyline 与 glass-easel 绑定） |
 | 只想弄清“为什么会这样”而不是要改代码 | 先查知识库 `index.md`（`miniprogram-runtime`、`miniprogram-framework-nav`），别在技能里刨原理解释 |
 | 云开发后端：环境管理、数据库、云函数、存储、AI 模型调用、CloudBase MCP/CLI | 转同级技能 `cloudbase`：读 `/home/user/.doubao/agent_mode/workspace/.user_skills/cloudbase/SKILL.md`，它的 `references/` 按平台拆了子技能（`miniprogram-development`、`auth-wechat-miniprogram`、`cloud-functions`、`cloudrun-development` 等），按需只读一份 |
